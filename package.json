@@ -1,0 +1,33 @@
+{
+  "name": "campus-hunt",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev:api": "npm run dev -w @campus-hunt/api",
+    "dev:web": "npm run dev -w @campus-hunt/web",
+    "build": "npm run build --workspaces --if-present",
+    "start": "npm run start -w @campus-hunt/api",
+    "lint": "eslint .",
+    "test": "npm run test --workspaces --if-present",
+    "db:up": "docker compose up -d --wait",
+    "db:migrate": "npm run db:migrate -w @campus-hunt/api",
+    "db:deploy": "npm run db:deploy -w @campus-hunt/api",
+    "db:seed": "npm run db:seed -w @campus-hunt/api"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}

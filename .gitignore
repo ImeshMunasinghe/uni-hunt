@@ -1,0 +1,8 @@
+node_modules/
+dist/
+# the prototype's built demo is kept on purpose
+!prototype/dist/
+.env
+*.log
+*.tsbuildinfo
+apps/api/src/generated/
