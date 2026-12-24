@@ -1,0 +1,16 @@
+# Local database only. Port 5433, because 5432 is often taken by an installed PostgreSQL.
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: hunt
+      POSTGRES_PASSWORD: hunt
+      POSTGRES_DB: hunt
+    ports: ['127.0.0.1:5433:5432']
+    volumes: ['db:/var/lib/postgresql']
+    healthcheck:
+      test: pg_isready -U hunt
+      interval: 2s
+      retries: 20
+volumes:
+  db:

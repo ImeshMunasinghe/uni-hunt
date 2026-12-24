@@ -1,0 +1,22 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum EventStatus {
+  draft
+  live
+  ended
+}
+
+model Event {
+  id     String      @id @default(uuid())
+  name   String
+  slug   String      @unique
+  status EventStatus @default(draft)
+}
