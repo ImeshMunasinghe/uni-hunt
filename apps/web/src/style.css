@@ -1,0 +1,11 @@
+body {
+  margin: 0;
+  background: #7fcfb4;
+  color: #10283a;
+  font: 500 17px/1.45 system-ui, sans-serif;
+}
+main {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px;
+}
