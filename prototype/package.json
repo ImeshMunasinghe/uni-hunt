@@ -1,0 +1,19 @@
+{
+  "name": "ar-campus-hunt",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "npx serve dist"
+  },
+  "dependencies": {
+    "buffer": "^6.0.3",
+    "mind-ar": "1.2.5",
+    "qrcode-generator": "1.4.4",
+    "three": "0.160.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}

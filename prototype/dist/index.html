@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Campus Hunt</title>
+<style>
+:root{--ink:#10283a;--teal:#14707a;--mint:#7fcfb4;--coral:#ee5a43;--sun:#f8c537;--pale:#eaf4f0}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--ink);font:500 17px/1.45 system-ui,"Segoe UI",Roboto,sans-serif}
+#ar{position:fixed;inset:0;overflow:hidden;z-index:0}
+.home{position:fixed;inset:0;z-index:2;background:var(--mint);display:flex;flex-direction:column}
+.home img{width:100%;flex:1;min-height:0;object-fit:cover;border-bottom:8px solid var(--ink)}
+.home div{padding:24px 24px calc(28px + env(safe-area-inset-bottom));width:100%;max-width:520px;margin:0 auto}
+h1{font-size:40px;line-height:1.05;font-weight:850;letter-spacing:-.02em;margin-bottom:10px}
+p{text-wrap:pretty}
+button{font:inherit;font-weight:750;min-height:52px;padding:0 24px;border:3px solid var(--ink);background:var(--sun);color:var(--ink);border-radius:10px;cursor:pointer}
+button:active{transform:translateY(2px)}button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+#start{width:100%;margin-top:20px}
+.card{position:fixed;z-index:2;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:488px;margin:0 auto;background:var(--pale);border:3px solid var(--ink);border-radius:14px;padding:18px 20px}
+.card h2{font-size:21px;line-height:1.25;font-weight:800;margin-bottom:4px}
+#stop{font-weight:750;color:var(--teal)}
+form{display:flex;gap:10px;margin-top:14px}
+input{flex:1;min-width:0;font:inherit;padding:0 14px;min-height:52px;border:3px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
+#wrong{color:#a92c18;margin-top:10px;font-weight:650}
+#retry{margin-top:14px}
+</style></head><body>
+<div id="ar"></div>
+<main class="home" data-view="home"><img src="target.png" alt="Illustrated campus map"><div>
+<h1 id="event"></h1><p>Find a hunt poster, point your camera at the map and see what comes out.</p>
+<button id="start">Open camera</button></div></main>
+<section class="card" data-view="loading" hidden role="status"><h2>Starting the camera</h2><p>The first time can take a few seconds.</p></section>
+<section class="card" data-view="scan" hidden role="status"><h2>Point at the map on the poster</h2><p>Keep the whole map in view.</p></section>
+<section class="card" data-view="clue" hidden><p id="stop"></p><h2 id="clue"></h2>
+<form id="form"><input id="answer" aria-label="Your answer" placeholder="Your answer" autocomplete="off"><button>Check</button></form>
+<p id="wrong" role="alert" hidden>Not quite. Look at the map again.</p></section>
+<section class="card" data-view="done" hidden role="status"><h2>Correct!</h2><p id="success"></p></section>
+<section class="card" data-view="error" hidden role="alert"><h2>Camera problem</h2><p id="error"></p><button id="retry">Try again</button></section>
+<script src="hunt-config.js"></script><script src="app.js"></script></body></html>
