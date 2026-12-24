@@ -35,12 +35,14 @@ General no-code AR builders already exist. Our angle is the **game for events**:
 | Database | PostgreSQL with Prisma |
 | Live updates | Server-Sent Events |
 | Tests | Vitest, Playwright |
-| Hosting | Render (free) for the web app and API together, Neon (free) for the database |
+| Hosting | Vercel Hobby (free) for the web app and API together, Neon (free, Singapore) for the database |
 
 Structure: `apps/web`, `apps/api`, `packages/shared` (shared types), `prototype/` (reference only).
 
-- **One address:** NestJS serves the built React app, so login cookies work in Safari. Trade-off: no CDN by default.
-- **Free hosting limits:** Render sleeps after 15 minutes idle, takes about a minute to wake, and loses local files. Uploaded images must be stored elsewhere (choose in M5).
+- **One address:** `vercel.json` sends `/api/*` to NestJS and everything else to the React files, so login cookies work in Safari. Locally, `npm start` makes NestJS serve both.
+- **Vercel limits:** the API runs as short-lived functions. Don't keep state in memory or on disk: rate limits and live updates must go through the database, and uploaded images need separate storage (choose in M5). Each connection ends after 300 seconds, so Server-Sent Events must cope with reconnecting. Hobby is for non-commercial use, and Vercel's services feature is in beta.
+- **Why not Render:** it asked for a card even for the free plan.
+- **Migrations:** run `npm run db:deploy` against Neon by hand before deploying a schema change.
 - **Versions:** TypeScript stays on 6.0 (typescript-eslint doesn't support 7 yet) and Prisma on 7 (there was no matching Prisma 8 client). Use Node 24.
 
 ## Existing prototype
@@ -134,4 +136,4 @@ Login, create and edit events and stops, choose a 3D scene and the symbol or tex
 Payments, native apps, floor-placed AR, a custom 3D model uploader, chat, AI features.
 
 ## Status
-M0 works locally. Next: deploy it (Neon and Render accounts), then stop for my phone test before M1.
+M0 works locally. Next: deploy it (Neon and Vercel), then stop for my phone test before M1.
