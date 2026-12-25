@@ -25,3 +25,5 @@ jobs:
       - run: npm run db:deploy
       - run: npm run db:seed
       - run: npm test
+      # GitHub runners already include Chrome, which these tests use.
+      - run: npm run test:e2e -w @campus-hunt/web

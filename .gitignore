@@ -9,3 +9,5 @@ env.txt
 *.log
 *.tsbuildinfo
 apps/api/src/generated/
+test-results/
+playwright-report/
