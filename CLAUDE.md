@@ -12,7 +12,7 @@ General no-code AR builders already exist. Our angle is the **game for events**:
 **Goal:** a solo portfolio project, used at one real campus event, with real numbers to show for it.
 
 ## What makes it fun
-- **The clue is in the 3D object**, not on the paper. For example, a symbol on the back of the chest, so players walk around the poster. The fallback shows the same object in a drag-to-rotate viewer.
+- **The clue is in the 3D object**, not on the paper. For example, a symbol on the side of the chest or inside the lid, so players must step sideways. Not on the back: that faces the wall, and tracking stops when the camera can't see the picture. The fallback shows the same object in a drag-to-rotate viewer.
 - **Shared finale:** each stop gives one piece of a final code. All pieces open the last chest.
 - **Hints cost time**, so nobody gets stuck and teams have a real choice.
 - **Scoring:** most stops cleared, then lowest time including hint penalties.
@@ -54,14 +54,16 @@ Structure: `apps/web`, `apps/api`, `packages/shared` (shared types), `prototype/
 ## Technical facts we already learned
 - Use **image tracking, not WebXR**. iPhone Safari has no WebXR by default, and image tracking doesn't need ARCore.
 - Pin `mind-ar@1.2.5` with `three@0.160.0`. MindAR imports `sRGBEncoding`, which newer Three.js versions no longer have.
-- Install with `npm install --ignore-scripts` if MindAR's native dependencies fail to build. That skips esbuild's setup too, so if it then fails, run `node node_modules/esbuild/install.js`.
+- `.npmrc` turns install scripts off, because MindAR pulls in a native `canvas` package that the browser build never uses.
+- MindAR's `stop()` crashes while it is still starting, leaves its worker and 3D memory behind, and never reports a failed `.mind` download. `apps/web/src/ar.ts` handles all three.
 - When bundling MindAR with esbuild, mark `util` and `fs` as external and install the `buffer` package. Vite 8 handles `util` and `fs` itself; it still needs `buffer`.
 - My test phone is an Android without ARCore. Borrow an iPhone for checks; until then say "not tested on iPhone".
 - The camera works only on `https` or `localhost`. Testing on a phone needs a deployed preview or an https tunnel.
 - The AR bundle is about 2.7 MB with its tracking file. Load it only on the scan page, after the player taps "Open camera".
 - Tracking images need many corners, high contrast and no repeated patterns. Flat, simple logos track badly.
 - Changing an image always means recompiling its `.mind` file. Compiling works in the browser.
-- Browser tests can use a fake camera through Chrome's `--use-file-for-fake-video-capture` flag with a `.y4m` clip of the poster.
+- Browser tests can use a fake camera through Chrome's `--use-file-for-fake-video-capture` flag with a clip of the poster. One JPEG frame saved as `.mjpeg` is enough (`apps/web/e2e/poster.mjpeg`).
+- Open `/?preview` to see the chest without a camera.
 
 ## Data model (starting point)
 - **Organiser:** id, email, passwordHash
@@ -136,4 +138,5 @@ Login, create and edit events and stops, choose a 3D scene and the symbol or tex
 Payments, native apps, floor-placed AR, a custom 3D model uploader, chat, AI features.
 
 ## Status
-M0 works locally. Next: deploy it (Neon and Vercel), then stop for my phone test before M1.
+M0 is done (24 Dec 2026): live at https://uni-hunt.vercel.app and checked on my Android phone. Pushing to main redeploys it.
+M1 in progress: the scan page, cleanup, preview and fake-camera tests are built with a placeholder cube. Left: the prototype check on my Android, **[ME]** `apps/web/src/chest.ts`, then device tests.
