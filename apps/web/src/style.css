@@ -35,6 +35,8 @@ button:focus-visible {
   position: absolute;
   inset: 0;
   overflow: hidden;
+  /* A pinch here would zoom the page and push the buttons off the screen. */
+  touch-action: none;
 }
 .close {
   position: absolute;
