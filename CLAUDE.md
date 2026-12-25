@@ -63,6 +63,7 @@ Structure: `apps/web`, `apps/api`, `packages/shared` (shared types), `prototype/
 - Tracking images need many corners, high contrast and no repeated patterns. Flat, simple logos track badly.
 - Changing an image always means recompiling its `.mind` file. Compiling works in the browser.
 - Browser tests can use a fake camera through Chrome's `--use-file-for-fake-video-capture` flag with a clip of the poster. One JPEG frame saved as `.mjpeg` is enough (`apps/web/e2e/poster.mjpeg`).
+- On my Android the poster is found in a few seconds, tracks steadily, and is lost beyond about 45 degrees to the side. Clues must be readable within that.
 - Open `/?preview` to see the chest without a camera.
 
 ## Data model (starting point)
@@ -139,4 +140,4 @@ Payments, native apps, floor-placed AR, a custom 3D model uploader, chat, AI fea
 
 ## Status
 M0 is done (24 Dec 2026): live at https://uni-hunt.vercel.app and checked on my Android phone. Pushing to main redeploys it.
-M1 in progress: the scan page, cleanup, preview and fake-camera tests are built with a placeholder cube. Left: the prototype check on my Android, **[ME]** `apps/web/src/chest.ts`, then device tests.
+M1 in progress: the scan page, cleanup, preview, chest with a side clue, and fake-camera tests are built. Camera, tracking and cleanup work on my Android. Left: check the finished chest on my Android and laptop webcam, and one borrowed iPhone. Claude wrote `chest.ts` at my request, so I still need to be able to explain it.
