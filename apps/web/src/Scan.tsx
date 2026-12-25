@@ -53,7 +53,7 @@ export function Scan({ onClose, onRetry }: { onClose: () => void; onRetry: () =>
         <section className="card" role="status">
           {view === 'loading' && <h2>Starting the camera…</h2>}
           {view === 'searching' && <h2>Point at the picture on the poster</h2>}
-          {view === 'found' && <h2>Found it! Look around the chest.</h2>}
+          {view === 'found' && <h2>Found it! Now look at the right side of the chest.</h2>}
         </section>
       )}
     </div>

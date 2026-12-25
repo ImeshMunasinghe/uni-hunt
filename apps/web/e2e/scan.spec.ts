@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const FOUND = 'Found it! Look around the chest.';
+const FOUND = 'Found it! Now look at the right side of the chest.';
 
 test.beforeEach(async ({ page }) => {
   await page.route('/api/events/demo', (route) =>
