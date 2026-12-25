@@ -28,9 +28,9 @@ export default function Preview() {
     const camera = new PerspectiveCamera(50, 1, 0.01, 20);
     camera.position.set(0.6, 0.5, 1.8);
     const controls = new OrbitControls(camera, renderer.domElement);
-    // Stay in front of the poster, like a player at a wall.
-    controls.minAzimuthAngle = -Math.PI / 2.2;
-    controls.maxAzimuthAngle = Math.PI / 2.2;
+    // On a real phone, tracking is lost beyond about 45 degrees to the side. Don't show more than a player can see.
+    controls.minAzimuthAngle = -Math.PI / 4;
+    controls.maxAzimuthAngle = Math.PI / 4;
 
     const resize = new ResizeObserver(() => {
       camera.aspect = box.clientWidth / box.clientHeight;
