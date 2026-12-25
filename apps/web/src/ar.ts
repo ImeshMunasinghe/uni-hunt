@@ -1,4 +1,4 @@
-import { MindARThree } from 'mind-ar/dist/mindar-image-three.prod.js';
+import { type Controller, MindARThree } from 'mind-ar/dist/mindar-image-three.prod.js';
 import { ArError } from './ArError';
 import targetUrl from './assets/target.mind?url';
 import { createChest } from './chest';
@@ -44,6 +44,29 @@ async function loadTarget(signal: AbortSignal) {
   }
 }
 
+// Browsers don't tell us how wide the camera sees. This is typical for phones and webcams.
+const LONG_SIDE_VIEW = (65 * Math.PI) / 180;
+
+/**
+ * MindAR assumes every camera sees 45 degrees vertically. An upright phone sees far more, which made
+ * the chest look squashed. There is no option for it, so correct the lens as soon as MindAR creates
+ * its controller, before tracking starts.
+ */
+function correctLens(ar: MindARThree) {
+  let controller: Controller | undefined;
+  Object.defineProperty(ar, 'controller', {
+    get: () => controller,
+    set(created: Controller) {
+      const { inputWidth, inputHeight, projectionTransform, projectionMatrix } = created;
+      const focalLength = Math.max(inputWidth, inputHeight) / 2 / Math.tan(LONG_SIDE_VIEW / 2);
+      projectionTransform[0][0] = projectionTransform[1][1] = focalLength;
+      projectionMatrix[0] = (2 * focalLength) / inputWidth;
+      projectionMatrix[5] = (2 * focalLength) / inputHeight;
+      controller = created;
+    },
+  });
+}
+
 /**
  * Opens the camera and shows the chest on the poster.
  * Aborting the signal turns everything off, at any point, even halfway through starting.
@@ -68,6 +91,8 @@ export async function startAr(
     filterBeta: 0.01,
     missTolerance: 10,
   });
+
+  correctLens(ar);
 
   // MindAR's own stop() crashes when it is still starting and leaves its worker and 3D memory behind.
   const stop = () => {

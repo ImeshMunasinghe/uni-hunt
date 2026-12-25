@@ -56,6 +56,7 @@ Structure: `apps/web`, `apps/api`, `packages/shared` (shared types), `prototype/
 - Pin `mind-ar@1.2.5` with `three@0.160.0`. MindAR imports `sRGBEncoding`, which newer Three.js versions no longer have.
 - `.npmrc` turns install scripts off, because MindAR pulls in a native `canvas` package that the browser build never uses.
 - MindAR's `stop()` crashes while it is still starting, leaves its worker and 3D memory behind, and never reports a failed `.mind` download. `apps/web/src/ar.ts` handles all three.
+- MindAR assumes a 45 degree vertical camera view, which made the chest look squashed on phones. `correctLens` in `ar.ts` uses 65 degrees across the long side instead. Browsers don't reveal the real value.
 - When bundling MindAR with esbuild, mark `util` and `fs` as external and install the `buffer` package. Vite 8 handles `util` and `fs` itself; it still needs `buffer`.
 - My test phone is an Android without ARCore. Borrow an iPhone for checks; until then say "not tested on iPhone".
 - The camera works only on `https` or `localhost`. Testing on a phone needs a deployed preview or an https tunnel.
